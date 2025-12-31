@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY NEW YEAR 2026 🎆</title>
+
+<!-- 🎮 Cartoon Game Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(180deg, #ffd6e8, #c9d6ff);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 16px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+    color: #ff3d68;
+    text-shadow: 3px 3px 0 #fff;
+    animation: bounce 2s infinite;
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #444;
+    margin-top: 8px;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* 🧸 Game Characters */
+  .characters {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 56px;
+    margin: 12px 0;
+  }
+
+  .wave {
+    animation: wave 1.4s infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes wave {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(12deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-12deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* 🎁 Game Buttons */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  button {
+    padding: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(145deg, #ffffff, #ffd1e3);
+    box-shadow: 0 6px 0 #ff8fb1;
+  }
+
+  button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #ff8fb1;
+  }
+
+  #message {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ff006e;
+    min-height: 48px;
+    padding: 0 10px;
+  }
+
+  /* 🌧 Emoji Rain */
+  .emoji {
+    position: fixed;
+    top: -30px;
+    font-size: 26px;
+    animation: fall linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  .music-hint {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #333;
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  const sisterName = "MINNU X MUMMA 💖"; // 🎮 change name here
+</script>
+
+<h1>HAPPY NEW YEAR 2026</h1>
+<h2>For <span id="name"></span> ✨</h2>
+
+<!-- 🧸 Cartoon Game Characters -->
+<div class="characters">
+  <div class="wave">🧸</div>
+  <div class="wave">🐰</div>
+  <div class="wave">🐻</div>
+</div>
+
+<div class="buttons">
+  <button onclick="showWish(0)">Open🎁</button>
+  <button onclick="showWish(1)">Open🎁</button>
+  <button onclick="showWish(2)">Open🎁</button>
+  <button onclick="showWish(3)">Open🎁</button>
+  <button onclick="showWish(4)">Open🎁</button>
+</div>
+
+<div id="message"></div>
+<div class="music-hint">🎵 Tap a wish to start music</div>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_3b1c1b9d8a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  document.getElementById("name").innerText = sisterName;
+
+  const wishes = [
+    "LEVEL UP! Best sister ever 💖",
+    "2026 unlocked! Happiness +100 ✨🌈",
+    "Keep smiling — bonus joy 😊⭐",
+    "You’re my forever kandpartner 🧸💕",
+    "Always with u no matter what happens! 🎉🎆"
+  ];
+
+  const emojis = ["🎆","🎉","💖","✨","😊","🌸","🧸","🎈"];
+  const music = document.getElementById("bgMusic");
+  let musicPlayed = false;
+
+  function showWish(i) {
+    document.getElementById("message").innerText = wishes[i];
+    emojiRain();
+
+    if (!musicPlayed) {
+      music.play();
+      musicPlayed = true;
+    }
+  }
+
+  function emojiRain() {
+    for (let i = 0; i < 12; i++) {
+      const e = document.createElement("span");
+      e.className = "emoji";
+      e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      e.style.left = Math.random() * 100 + "vw";
+      e.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
